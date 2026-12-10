@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bao83070r4mc6"]
+
+[ext_resource type="PackedScene" uid="uid://br3jwkio6gknh" path="res://ASSETS/golfball.glb" id="1_cv3nc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2vfll"]
+
+[node name="Golfball" type="RigidBody3D" unique_id=188897662]
+
+[node name="golfball_model" parent="." unique_id=1392475510 instance=ExtResource("1_cv3nc")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=866646258]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+shape = SubResource("SphereShape3D_2vfll")

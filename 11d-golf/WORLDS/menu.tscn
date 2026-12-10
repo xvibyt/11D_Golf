@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://d0fue2bum0dmu"]
+
+[ext_resource type="Script" uid="uid://wtwmyknp8unk" path="res://WORLDS/menu.gd" id="1_aqm8j"]
+[ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_utvw8"]
+
+[node name="Menu" type="Node3D" unique_id=639622747]
+script = ExtResource("1_aqm8j")
+
+[node name="Golfball" parent="." unique_id=188897662 instance=ExtResource("2_utvw8")]
+gravity_scale = 0.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1961335714]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1341069906]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 192.0
+offset_bottom = 192.0
+text = "1"
+
+[node name="Button2" type="Button" parent="CanvasLayer" unique_id=1794396891]
+offset_left = 320.0
+offset_top = 128.0
+offset_right = 384.0
+offset_bottom = 192.0
+text = "2"
+
+[node name="Button3" type="Button" parent="CanvasLayer" unique_id=2115327061]
+offset_left = 512.0
+offset_top = 128.0
+offset_right = 576.0
+offset_bottom = 192.0
+text = "3"
+
+[node name="Button4" type="Button" parent="CanvasLayer" unique_id=386695676]
+offset_left = 704.0
+offset_top = 128.0
+offset_right = 768.0
+offset_bottom = 192.0
+text = "4"
+
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_level_selected" binds= [1]]
+[connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_level_selected" binds= [2]]
+[connection signal="pressed" from="CanvasLayer/Button3" to="." method="_on_level_selected" binds= [3]]
+[connection signal="pressed" from="CanvasLayer/Button4" to="." method="_on_level_selected" binds= [4]]

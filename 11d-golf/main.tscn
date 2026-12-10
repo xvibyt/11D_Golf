@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cfd37xectvkhu"]
+
+[ext_resource type="Script" uid="uid://dpjwo6fydguqh" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://d0fue2bum0dmu" path="res://WORLDS/menu.tscn" id="2_1bvp3"]
+[ext_resource type="Environment" uid="uid://bi141e2u1tkxf" path="res://ASSETS/def_environment.tres" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://b2krvmeb51cyb" path="res://WORLDS/level_1.tscn" id="3_lquwl"]
+
+[node name="Main" type="Node3D" unique_id=450669839]
+script = ExtResource("1_0xm2m")
+Worlds = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=814723754]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.6
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=632252795]
+environment = ExtResource("2_h2yge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=557724866]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=454941504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.99999994)
