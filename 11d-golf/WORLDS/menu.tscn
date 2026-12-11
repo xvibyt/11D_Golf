@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d0fue2bum0dmu"]
 
-[ext_resource type="Script" uid="uid://wtwmyknp8unk" path="res://WORLDS/menu.gd" id="1_aqm8j"]
+[ext_resource type="Script" uid="uid://wtwmyknp8unk" path="res://SCRIPTS/menu.gd" id="1_aqm8j"]
 [ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_utvw8"]
 
 [node name="Menu" type="Node3D" unique_id=639622747]

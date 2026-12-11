@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cfd37xectvkhu"]
 
-[ext_resource type="Script" uid="uid://dpjwo6fydguqh" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dpjwo6fydguqh" path="res://SCRIPTS/main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://d0fue2bum0dmu" path="res://WORLDS/menu.tscn" id="2_1bvp3"]
 [ext_resource type="Environment" uid="uid://bi141e2u1tkxf" path="res://ASSETS/def_environment.tres" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b2krvmeb51cyb" path="res://WORLDS/level_1.tscn" id="3_lquwl"]
