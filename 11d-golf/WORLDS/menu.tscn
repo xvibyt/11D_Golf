@@ -6,9 +6,6 @@
 [node name="Menu" type="Node3D" unique_id=639622747]
 script = ExtResource("1_aqm8j")
 
-[node name="Golfball" parent="." unique_id=188897662 instance=ExtResource("2_utvw8")]
-gravity_scale = 0.0
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1961335714]
 
 [node name="Button" type="Button" parent="CanvasLayer" unique_id=1341069906]
@@ -39,7 +36,19 @@ offset_right = 768.0
 offset_bottom = 192.0
 text = "4"
 
+[node name="Golfball" parent="." unique_id=188897662 instance=ExtResource("2_utvw8")]
+gravity_scale = 0.0
+script = null
+
+[node name="golfball_model" parent="Golfball" index="0" unique_id=1392475510]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="CollisionShape3D" parent="Golfball" index="1" unique_id=866646258]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+
 [connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_level_selected" binds= [1]]
 [connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_level_selected" binds= [2]]
 [connection signal="pressed" from="CanvasLayer/Button3" to="." method="_on_level_selected" binds= [3]]
 [connection signal="pressed" from="CanvasLayer/Button4" to="." method="_on_level_selected" binds= [4]]
+
+[editable path="Golfball"]

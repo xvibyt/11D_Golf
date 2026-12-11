@@ -1,14 +1,21 @@
 [gd_scene format=3 uid="uid://bao83070r4mc6"]
 
 [ext_resource type="PackedScene" uid="uid://br3jwkio6gknh" path="res://ASSETS/golfball.glb" id="1_cv3nc"]
+[ext_resource type="Script" uid="uid://dvmor11tiskpf" path="res://ASSETS/golfball.gd" id="1_fxubt"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_6e7ry"]
+bounce = 0.5
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2vfll"]
 
 [node name="Golfball" type="RigidBody3D" unique_id=188897662]
+mass = 50.0
+physics_material_override = SubResource("PhysicsMaterial_6e7ry")
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_fxubt")
 
 [node name="golfball_model" parent="." unique_id=1392475510 instance=ExtResource("1_cv3nc")]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=866646258]
-transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 shape = SubResource("SphereShape3D_2vfll")

@@ -2,27 +2,27 @@ extends Node3D
 
 
 @export var Worlds: Array[PackedScene]
+@export var Cam: Camera3D
+@export var Ball: RigidBody3D
+
 var current_world
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_load_menu(0)
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
 func _load_level(level):
 	$WorldEnvironment.environment = load("res://ASSETS/def_environment.tres")
 	current_world.queue_free()
-	#current_world = preload("res://WORLDS/level_1.tscn").instantiate()
 	current_world = Worlds[level].instantiate()
 	add_child(current_world)
 	current_world.LevelFinished.connect(_load_menu)
 
 func _load_menu(finished_level):
 	if current_world:
+		Cam.make_current() # also works without, just in case
 		current_world.queue_free()
 	current_world = preload("res://WORLDS/menu.tscn").instantiate()
 	add_child(current_world)

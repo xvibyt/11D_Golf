@@ -1,8 +1,54 @@
 [gd_scene format=3 uid="uid://b2krvmeb51cyb"]
 
 [ext_resource type="Script" uid="uid://b73dvf0j5ajtv" path="res://SCRIPTS/level_1.gd" id="1_0p18m"]
+[ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_ya7vt"]
 
-[node name="Level1" type="Node3D" unique_id=715137310]
+[node name="Level1" type="Node3D" unique_id=715137310 node_paths=PackedStringArray("Cam")]
 script = ExtResource("1_0p18m")
+Cam = NodePath("Camera3D")
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=503729919]
+[node name="Spawn" type="Node3D" parent="." unique_id=1825666169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, -19)
+
+[node name="Golfball" parent="." unique_id=188897662 node_paths=PackedStringArray("Cam", "Gap") instance=ExtResource("2_ya7vt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -97)
+Cam = NodePath("../Camera3D")
+Gap = NodePath("../Camera3D/1D/Gap")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=1635463873]
+use_collision = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=767395746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -2)
+size = Vector3(6, 2, 196)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=928068982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 0)
+size = Vector3(2, 7, 200)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=276223286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 0)
+size = Vector3(2, 7, 200)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=747505609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -101)
+size = Vector3(10, 7, 2)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2038450150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 101)
+size = Vector3(10, 7, 2)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1123173836]
+transform = Transform3D(-1, -6.1581155e-15, 8.742277e-08, 8.742277e-08, -2.9802322e-08, 1, -3.5527137e-15, 1, 2.9802322e-08, 0, -58, 0)
+
+[node name="1D" type="CSGCombiner3D" parent="Camera3D" unique_id=219098607]
+transform = Transform3D(1, 0, -1.0587912e-22, -2.1175824e-22, 1, 0, -1.0587912e-22, 0, 1, 0, 0, 0)
+
+[node name="Cover" type="CSGBox3D" parent="Camera3D/1D" unique_id=1658790330]
+transform = Transform3D(1, 0, -1.0587912e-22, -2.1175824e-22, 1, 0, -1.0587912e-22, 0, 1, -1.3113416e-07, 4.4703484e-08, -1.5)
+size = Vector3(50, 50, 1)
+
+[node name="Gap" type="CSGBox3D" parent="Camera3D/1D" unique_id=1852822299]
+transform = Transform3D(1, 0, -1.0587912e-22, -2.1175824e-22, 1, 0, -1.0587912e-22, 0, 1, -1.3113413e-07, 4.4703484e-08, -1.5)
+operation = 2
+size = Vector3(0.5, 100, 100)

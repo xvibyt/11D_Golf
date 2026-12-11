@@ -1,11 +1,13 @@
 extends Node3D
 
 
+@export var Cam: Camera3D
+
 signal LevelFinished
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	await get_tree().create_timer(1).timeout
+	Cam.make_current()
 	LevelFinished.emit(1)
 	pass # Replace with function body.
 
