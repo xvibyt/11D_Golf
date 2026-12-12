@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://qihmus43h7ny"]
+
+[ext_resource type="Texture2D" uid="uid://fpau07ybdx1m" path="res://ASSETS/brick.png" id="1_kcxpt"]
+
+[resource]
+albedo_texture = ExtResource("1_kcxpt")
+uv1_triplanar = true

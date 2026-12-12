@@ -10,7 +10,7 @@ var current_world
 func _ready() -> void:
 	_load_menu(0)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 
 func _load_level(level):

@@ -1,8 +1,119 @@
 [gd_scene format=3 uid="uid://cmpclotidxtar"]
 
 [ext_resource type="Script" uid="uid://c7blfk0hxvamu" path="res://SCRIPTS/minigame.gd" id="1_3gt37"]
+[ext_resource type="Texture2D" uid="uid://cj7c8xnl4ea66" path="res://ASSETS/golfball-Sheet.png" id="2_co1ny"]
+[ext_resource type="Texture2D" uid="uid://fpau07ybdx1m" path="res://ASSETS/brick.png" id="3_aa3m7"]
 
-[node name="Minigame" type="Node2D" unique_id=1367142823]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2vfll"]
+size = Vector2(50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa3m7"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(0, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jew42"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(10, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6hdst"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(20, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdsm6"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(30, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xg356"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(40, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k212m"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(50, 0, 10, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u65sn"]
+atlas = ExtResource("2_co1ny")
+region = Rect2(60, 0, 10, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2vfll"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa3m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jew42")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6hdst")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdsm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xg356")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k212m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u65sn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8p8un"]
+size = Vector2(50, 50)
+
+[node name="Minigame" type="Node2D" unique_id=1367142823 node_paths=PackedStringArray("ObstaclePreset", "ObstacleGoal", "Ball", "BallImage")]
 script = ExtResource("1_3gt37")
+ObstaclePreset = NodePath("GameArea/Obstacle")
+ObstacleGoal = NodePath("GameArea/Goal")
+Ball = NodePath("GameArea/Ball")
+BallImage = NodePath("GameArea/Ball/AnimatedSprite2D")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=300606774]
+offset = Vector2(600, 400)
+
+[node name="GameArea" type="Node2D" parent="." unique_id=389771434]
+position = Vector2(600, 398)
+
+[node name="Background" type="ColorRect" parent="GameArea" unique_id=2129368798]
+offset_left = -800.0
+offset_top = -25.0
+offset_right = 800.0
+offset_bottom = 25.0
+color = Color(0.33167127, 0.795431, 0.41534328, 1)
+
+[node name="Ball" type="Area2D" parent="GameArea" unique_id=1039063257]
+z_index = 1
+position = Vector2(-300, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameArea/Ball" unique_id=1301181262]
+shape = SubResource("RectangleShape2D_2vfll")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameArea/Ball" unique_id=1061196651]
+texture_filter = 1
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_2vfll")
+
+[node name="Spawn?" type="Node2D" parent="GameArea" unique_id=1344959053]
+position = Vector2(800, -25)
+
+[node name="Obstacle" type="Area2D" parent="GameArea" unique_id=88730681]
+position = Vector2(400, -25)
+
+[node name="TextureRect" type="TextureRect" parent="GameArea/Obstacle" unique_id=347044391]
+texture_filter = 1
+offset_right = 50.0
+offset_bottom = 50.0
+texture = ExtResource("3_aa3m7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameArea/Obstacle" unique_id=1565073290]
+position = Vector2(25, 25)
+shape = SubResource("RectangleShape2D_8p8un")
+
+[node name="Goal" type="Node2D" parent="GameArea" unique_id=1515186901]
+position = Vector2(-800, -25)

@@ -1,28 +1,46 @@
 extends RigidBody3D
 
 
-@export var Minigame: PackedScene
+@export var MinigameScene: PackedScene
 
 @export var Cam: Camera3D
 @export var Gap: CSGBox3D
 
+var Minigame
 var direction
+var charged_power
+var stroke_in_progress = false
 
 func _input(input: InputEvent) -> void:
-	if input.is_action_pressed("click"):
-		linear_velocity = direction * 10
-		var minigame := Minigame.instantiate()
-		add_child(minigame)
+	if not stroke_in_progress and input.is_action_pressed("click"):
+		stroke_in_progress = true
+		Minigame = MinigameScene.instantiate()
+		add_child(Minigame)
 		Cam.clear_current(false)
-		var Cam2: Camera2D = minigame.get_node("Camera2D")
-		Cam2.make_current()
-		
+		var Cam2D: Camera2D = Minigame.get_node("Camera2D")
+		Cam2D.make_current()
+		Minigame.MinigameFinished.connect(_minigame_finished)
+
+func _minigame_finished(power):
+	Cam.make_current()
+	Minigame.queue_free()
+	prints("Your power:", power)
+	charged_power = power
+	linear_velocity = direction * charged_power
+	var ball_is_moving = true
+	while ball_is_moving:
+		if linear_velocity.length() < 0.01:
+			stroke_in_progress = false
+			ball_is_moving = false
+		await get_tree().create_timer(0.01).timeout
 
 func _ready() -> void:
 	continuous_cd = true
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	Cam.position = position + Vector3(0, 25, 0)
+	if linear_velocity.length() < 0.3:
+		linear_velocity = Vector3.ZERO
 	
 	var mouse_position = get_viewport().get_mouse_position()
 	var ray_origin = Cam.project_ray_origin(mouse_position)
@@ -33,6 +51,5 @@ func _physics_process(delta: float) -> void:
 	if ray_point:
 		direction = position.direction_to(ray_point)
 		Gap.look_at(Vector3(direction.x, Gap.position.y, direction.z) * 1000)
-		#Gap.rotation += Vector3(0,0,0.1)
 	
 	

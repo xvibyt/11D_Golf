@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_ya7vt"]
 [ext_resource type="Material" uid="uid://ugpegth6ci4f" path="res://ASSETS/grass.tres" id="3_55731"]
 [ext_resource type="PackedScene" uid="uid://nfixeb3nllr2" path="res://ASSETS/hole.tscn" id="3_mc85u"]
+[ext_resource type="Material" uid="uid://qihmus43h7ny" path="res://ASSETS/brick.tres" id="3_sjmbi"]
+[ext_resource type="PackedScene" uid="uid://cmpclotidxtar" path="res://WORLDS/minigame.tscn" id="6_fhdbp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vfll"]
 albedo_color = Color(0, 0, 0, 1)
@@ -44,10 +46,12 @@ material = ExtResource("3_55731")
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=928068982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 0)
 size = Vector3(2, 7, 200)
+material = ExtResource("3_sjmbi")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=276223286]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 0)
 size = Vector3(2, 7, 200)
+material = ExtResource("3_sjmbi")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=747505609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -101)
@@ -79,5 +83,6 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0
 
 [node name="Golfball" parent="." unique_id=188897662 node_paths=PackedStringArray("Cam", "Gap") instance=ExtResource("2_ya7vt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -97)
+MinigameScene = ExtResource("6_fhdbp")
 Cam = NodePath("../Camera3D")
 Gap = NodePath("../Camera3D/1D/Gap")
