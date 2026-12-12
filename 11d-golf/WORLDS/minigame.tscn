@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmpclotidxtar"]
+
+[ext_resource type="Script" uid="uid://c7blfk0hxvamu" path="res://SCRIPTS/minigame.gd" id="1_3gt37"]
+
+[node name="Minigame" type="Node2D" unique_id=1367142823]
+script = ExtResource("1_3gt37")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=300606774]

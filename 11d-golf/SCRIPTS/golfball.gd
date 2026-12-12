@@ -1,6 +1,8 @@
 extends RigidBody3D
 
 
+@export var Minigame: PackedScene
+
 @export var Cam: Camera3D
 @export var Gap: CSGBox3D
 
@@ -8,13 +10,19 @@ var direction
 
 func _input(input: InputEvent) -> void:
 	if input.is_action_pressed("click"):
-		linear_velocity = direction * 100
+		linear_velocity = direction * 10
+		var minigame := Minigame.instantiate()
+		add_child(minigame)
+		Cam.clear_current(false)
+		var Cam2: Camera2D = minigame.get_node("Camera2D")
+		Cam2.make_current()
+		
 
 func _ready() -> void:
 	continuous_cd = true
 
 func _physics_process(delta: float) -> void:
-	Cam.position = position + Vector3(0, 15, 0)
+	Cam.position = position + Vector3(0, 25, 0)
 	
 	var mouse_position = get_viewport().get_mouse_position()
 	var ray_origin = Cam.project_ray_origin(mouse_position)

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://nfixeb3nllr2"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1yh8s"]
-albedo_color = Color(0.48235294, 1, 0.34509805, 1)
+[ext_resource type="Material" uid="uid://ugpegth6ci4f" path="res://ASSETS/grass.tres" id="1_qdmtj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmc1x"]
 
@@ -14,25 +13,29 @@ albedo_color = Color(1, 0, 0, 1)
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Hole" unique_id=1521352440]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.39999995, 0)
-material = SubResource("StandardMaterial3D_1yh8s")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+size = Vector3(3, 3, 3)
+material = ExtResource("1_qdmtj")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Hole" unique_id=323443586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 operation = 2
-height = 1.0
+radius = 1.5
+height = 3.0
 sides = 64
 
 [node name="Flag" type="CSGCombiner3D" parent="." unique_id=1207882371]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 0, -1.2)
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Flag" unique_id=721933730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6937498, -0.43301296)
 radius = 0.05
-height = 4.0
+height = 3.4125
 sides = 32
 material = SubResource("StandardMaterial3D_nmc1x")
 
 [node name="CSGPolygon3D" type="CSGPolygon3D" parent="Flag" unique_id=412431210]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0000002, 0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4000003, -0.375)
 polygon = PackedVector2Array(0, 0, 0, 1, 1, 1)
 depth = 0.05
 material = SubResource("StandardMaterial3D_2vfll")
