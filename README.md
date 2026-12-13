@@ -26,3 +26,7 @@ Build/Play it:
 --------------
 - Play it on https://xvibyt.itch.io/11d-golf
 - Open the build in the Godot editor: Download the repository and open the zip through the "import" button inside Godot
+
+Note:
+-----
+I accidentally uploaded an additional .zip file to the repository with the whole project in it again which has the latest version with the bugfix. I don't know how to revert it. I recommend to only download the .zip file.
