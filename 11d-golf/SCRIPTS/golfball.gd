@@ -45,14 +45,18 @@ func _physics_process(_delta: float) -> void:
 	if linear_velocity.length() < 0.3:
 		linear_velocity = Vector3.ZERO
 	
+	if stroke_in_progress:
+		return
+	print("update camera")
+	
 	var mouse_position = get_viewport().get_mouse_position()
 	var ray_origin = Cam.project_ray_origin(mouse_position)
 	var ray_direction = Cam.project_ray_normal(mouse_position)
 	
 	var ray_point = Plane(Vector3.UP, 0.0).intersects_ray(ray_origin, ray_direction)
-		
-	if ray_point:
-		direction = position.direction_to(ray_point)
-		Gap.look_at(Vector3(direction.x, Gap.position.y, direction.z) * 1000)
+	
+	#if ray_point: # unnecessary I believe
+	direction = position.direction_to(ray_point)
+	Gap.look_at(Vector3(direction.x, Gap.position.y, direction.z) * 1000)
 	
 	

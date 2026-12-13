@@ -16,7 +16,7 @@ func _update_menu_stats(level, strokes):
 	prints("UPDATE:", level, strokes)
 	printt(Levels, Levels.get_node(str(level)))
 	var StrokesDisplay: Label = Levels.get_node(str(level)).get_node("StrokesAmount")
-	StrokesDisplay.text = str(level)
+	StrokesDisplay.text = str(strokes)
 	StrokesDisplay.add_theme_font_size_override("font_size", 32)
 	
 
