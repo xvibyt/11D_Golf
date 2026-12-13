@@ -1,6 +1,8 @@
 extends RigidBody3D
 
 
+signal AddStroke
+
 @export var MinigameScene: PackedScene
 
 @export var Cam: Camera3D
@@ -14,6 +16,7 @@ var stroke_in_progress = false
 func _input(input: InputEvent) -> void:
 	if not stroke_in_progress and input.is_action_pressed("click"):
 		stroke_in_progress = true
+		AddStroke.emit()
 		Minigame = MinigameScene.instantiate()
 		add_child(Minigame)
 		Cam.clear_current(false)

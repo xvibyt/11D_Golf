@@ -8,7 +8,7 @@ extends Node3D
 var current_world
 
 func _ready() -> void:
-	_load_menu(0)
+	_load_menu(0, 0)
 
 func _process(_delta: float) -> void:
 	pass
@@ -20,7 +20,9 @@ func _load_level(level):
 	add_child(current_world)
 	current_world.LevelFinished.connect(_load_menu)
 
-func _load_menu(finished_level):
+func _load_menu(finished_level, strokes):
+	prints("Finished Level:", finished_level)
+	prints("Strokes needed:", strokes)
 	if current_world:
 		Cam.make_current() # also works without, just in case
 		current_world.queue_free()

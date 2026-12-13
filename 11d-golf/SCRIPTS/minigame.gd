@@ -54,7 +54,7 @@ func _physics_process(delta: float) -> void:
 		tween2.tween_property(BallImage, "scale", Vector2(5,5), 0.1)
 		await tween2.finished
 	if minigame_running:
-		power += delta
+		power += delta * 3
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
