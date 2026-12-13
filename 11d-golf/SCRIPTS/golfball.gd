@@ -10,12 +10,14 @@ signal AddStroke
 
 var Minigame
 var direction
+var locked_direction
 var charged_power
 var stroke_in_progress = false
 
 func _input(input: InputEvent) -> void:
 	if not stroke_in_progress and input.is_action_pressed("click"):
 		stroke_in_progress = true
+		locked_direction = direction
 		AddStroke.emit()
 		Minigame = MinigameScene.instantiate()
 		add_child(Minigame)
@@ -29,7 +31,7 @@ func _minigame_finished(power):
 	Minigame.queue_free()
 	prints("Your power:", power)
 	charged_power = power
-	linear_velocity = direction * charged_power
+	linear_velocity = locked_direction * charged_power
 	var ball_is_moving = true
 	while ball_is_moving:
 		if linear_velocity.length() < 0.01:
@@ -44,10 +46,6 @@ func _physics_process(_delta: float) -> void:
 	Cam.position = position + Vector3(0, 25, 0)
 	if linear_velocity.length() < 0.3:
 		linear_velocity = Vector3.ZERO
-	
-	if stroke_in_progress:
-		return
-	print("update camera")
 	
 	var mouse_position = get_viewport().get_mouse_position()
 	var ray_origin = Cam.project_ray_origin(mouse_position)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b2krvmeb51cyb"]
 
-[ext_resource type="Script" uid="uid://b73dvf0j5ajtv" path="res://SCRIPTS/level_1.gd" id="1_0p18m"]
+[ext_resource type="Script" uid="uid://b73dvf0j5ajtv" path="res://SCRIPTS/level.gd" id="1_0p18m"]
 [ext_resource type="Texture2D" uid="uid://dvdxxb1tkl47b" path="res://ASSETS/grass.png" id="2_287cq"]
 [ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_ya7vt"]
 [ext_resource type="Material" uid="uid://ugpegth6ci4f" path="res://ASSETS/grass.tres" id="3_55731"]

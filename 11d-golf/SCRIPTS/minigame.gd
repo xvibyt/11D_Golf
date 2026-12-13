@@ -36,10 +36,17 @@ func _input(event: InputEvent) -> void:
 	if not minigame_running and event.is_action_pressed("E"):
 		MinigameFinished.emit(power)
 
+func wait_until_false(time):
+	ongoing_delay = true
+	print("delay:", ongoing_delay)
+	await get_tree().create_timer(time).timeout
+	ongoing_delay = false
+
+var ongoing_delay = false
 var in_Air
 func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("space"):
-		if in_Air:
+		if in_Air or ongoing_delay:
 			return
 		in_Air = true
 		Ball.monitoring = false
@@ -47,8 +54,9 @@ func _physics_process(delta: float) -> void:
 		tween.tween_property(BallImage, "scale", Vector2(7.5,7.5), 0.2)
 		tween.tween_property(BallImage, "scale", Vector2(5,5), 0.2).set_delay(0.1)
 		await tween.finished
-		in_Air = false
+		wait_until_false(0.1)
 		Ball.monitoring = true
+		in_Air = false
 		var tween2 = get_tree().create_tween()
 		tween2.tween_property(BallImage, "scale", Vector2(4,4), 0.1)
 		tween2.tween_property(BallImage, "scale", Vector2(5,5), 0.1)
