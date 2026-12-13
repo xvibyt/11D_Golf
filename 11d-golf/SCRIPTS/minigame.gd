@@ -55,9 +55,3 @@ func _physics_process(delta: float) -> void:
 		await tween2.finished
 	if minigame_running:
 		power += delta * 3
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	var g := $GameArea
-	#g.rotate(delta)
-	pass

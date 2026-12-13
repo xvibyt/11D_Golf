@@ -1,11 +1,16 @@
 [gd_scene format=3 uid="uid://b2krvmeb51cyb"]
 
 [ext_resource type="Script" uid="uid://b73dvf0j5ajtv" path="res://SCRIPTS/level_1.gd" id="1_0p18m"]
+[ext_resource type="Texture2D" uid="uid://dvdxxb1tkl47b" path="res://ASSETS/grass.png" id="2_287cq"]
 [ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_ya7vt"]
 [ext_resource type="Material" uid="uid://ugpegth6ci4f" path="res://ASSETS/grass.tres" id="3_55731"]
 [ext_resource type="PackedScene" uid="uid://nfixeb3nllr2" path="res://ASSETS/hole.tscn" id="3_mc85u"]
 [ext_resource type="Material" uid="uid://qihmus43h7ny" path="res://ASSETS/brick.tres" id="3_sjmbi"]
 [ext_resource type="PackedScene" uid="uid://cmpclotidxtar" path="res://WORLDS/minigame.tscn" id="6_fhdbp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjj5i"]
+albedo_texture = ExtResource("2_287cq")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2vfll"]
 albedo_color = Color(0, 0, 0, 1)
@@ -31,7 +36,7 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=767395746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -2.25)
 size = Vector3(6, 2, 195.5)
-material = ExtResource("3_55731")
+material = SubResource("StandardMaterial3D_vjj5i")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=259985585]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, -1, 97.75)
@@ -61,10 +66,12 @@ material = ExtResource("3_sjmbi")
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=747505609]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -101)
 size = Vector3(10, 7, 2)
+material = ExtResource("3_sjmbi")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2038450150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 101)
 size = Vector3(10, 7, 2)
+material = ExtResource("3_sjmbi")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1123173836]
 transform = Transform3D(-1, 8.742278e-08, 3.821371e-15, 0, -4.371139e-08, 1, 8.742278e-08, 1, 4.371139e-08, 0, -58, 0)

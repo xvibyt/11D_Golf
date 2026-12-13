@@ -21,6 +21,7 @@ func _goal_reached(touched_object):
 	if not touched_object == Ball:
 		return
 	Ball.linear_velocity = Vector3.ZERO
+	print("Goal!!!")
 	await get_tree().create_timer(2).timeout
 	LevelFinished.emit(1, current_strokes)
 

@@ -5,6 +5,8 @@ extends Node3D
 @export var Cam: Camera3D
 @export var Ball: RigidBody3D
 
+signal UpdateMenuStats(int)
+
 var current_world
 
 func _ready() -> void:
@@ -29,3 +31,5 @@ func _load_menu(finished_level, strokes):
 	current_world = preload("res://WORLDS/menu.tscn").instantiate()
 	add_child(current_world)
 	current_world.SelectLevel.connect(_load_level)
+	if finished_level > 0:
+		UpdateMenuStats.emit(finished_level, strokes)

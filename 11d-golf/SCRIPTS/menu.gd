@@ -1,20 +1,27 @@
 extends Node3D
 
 
+@export var Levels: CanvasLayer
+
 signal SelectLevel(selected_level: int)
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var MainScene = get_tree().current_scene
+	MainScene.UpdateMenuStats.connect(_update_menu_stats)
+	
 	var env = get_tree().current_scene.get_node("WorldEnvironment")
 	env.environment = load("res://ASSETS/menu_environment.tres")
-	pass # Replace with function body.
 
+func _update_menu_stats(level, strokes):
+	prints("UPDATE:", level, strokes)
+	printt(Levels, Levels.get_node(str(level)))
+	var StrokesDisplay: Label = Levels.get_node(str(level)).get_node("StrokesAmount")
+	StrokesDisplay.text = str(level)
+	StrokesDisplay.add_theme_font_size_override("font_size", 32)
+	
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
 
-
 func _on_level_selected(selected_level: int) -> void:
 	SelectLevel.emit(selected_level)
-	pass # Replace with function body.

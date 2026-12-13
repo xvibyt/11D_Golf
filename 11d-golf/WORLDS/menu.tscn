@@ -3,36 +3,141 @@
 [ext_resource type="Script" uid="uid://wtwmyknp8unk" path="res://SCRIPTS/menu.gd" id="1_aqm8j"]
 [ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_utvw8"]
 
-[node name="Menu" type="Node3D" unique_id=639622747]
+[node name="Menu" type="Node3D" unique_id=639622747 node_paths=PackedStringArray("Levels")]
 script = ExtResource("1_aqm8j")
+Levels = NodePath("CanvasLayer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1961335714]
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=1341069906]
-offset_left = 128.0
+[node name="1" type="Panel" parent="CanvasLayer" unique_id=1906855632]
+z_index = -1
+offset_left = 112.0
+offset_right = 208.0
+offset_bottom = 208.0
+
+[node name="Button1" type="Button" parent="CanvasLayer/1" unique_id=1341069906]
+layout_mode = 0
+offset_left = 16.0
 offset_top = 128.0
-offset_right = 192.0
+offset_right = 80.0
 offset_bottom = 192.0
 text = "1"
 
-[node name="Button2" type="Button" parent="CanvasLayer" unique_id=1794396891]
-offset_left = 320.0
+[node name="StrokesAmount" type="Label" parent="CanvasLayer/1" unique_id=540151415]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 80.0
+offset_bottom = 128.0
+text = "Not
+played"
+horizontal_alignment = 1
+
+[node name="StrokesText" type="Label" parent="CanvasLayer/1" unique_id=1351458654]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 80.0
+offset_bottom = 64.0
+text = "Strokes:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2" type="Panel" parent="CanvasLayer" unique_id=1498963581]
+z_index = -1
+offset_left = 304.0
+offset_right = 400.0
+offset_bottom = 208.0
+
+[node name="StrokesAmount" type="Label" parent="CanvasLayer/2" unique_id=1718413688]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 80.0
+offset_bottom = 128.0
+text = "Not
+played"
+horizontal_alignment = 1
+
+[node name="StrokesText" type="Label" parent="CanvasLayer/2" unique_id=1701433365]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 80.0
+offset_bottom = 64.0
+text = "Strokes:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button2" type="Button" parent="CanvasLayer/2" unique_id=1794396891]
+layout_mode = 0
+offset_left = 16.0
 offset_top = 128.0
-offset_right = 384.0
+offset_right = 80.0
 offset_bottom = 192.0
 text = "2"
 
-[node name="Button3" type="Button" parent="CanvasLayer" unique_id=2115327061]
-offset_left = 512.0
+[node name="3" type="Panel" parent="CanvasLayer" unique_id=1046566343]
+z_index = -1
+offset_left = 496.0
+offset_right = 592.0
+offset_bottom = 208.0
+
+[node name="StrokesAmount" type="Label" parent="CanvasLayer/3" unique_id=947626343]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 80.0
+offset_bottom = 128.0
+text = "Not
+played"
+horizontal_alignment = 1
+
+[node name="StrokesText" type="Label" parent="CanvasLayer/3" unique_id=1889838124]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 80.0
+offset_bottom = 64.0
+text = "Strokes:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button3" type="Button" parent="CanvasLayer/3" unique_id=2115327061]
+layout_mode = 0
+offset_left = 16.0
 offset_top = 128.0
-offset_right = 576.0
+offset_right = 80.0
 offset_bottom = 192.0
 text = "3"
 
-[node name="Button4" type="Button" parent="CanvasLayer" unique_id=386695676]
-offset_left = 704.0
+[node name="4" type="Panel" parent="CanvasLayer" unique_id=2059091292]
+z_index = -1
+offset_left = 688.0
+offset_right = 784.0
+offset_bottom = 208.0
+
+[node name="StrokesAmount" type="Label" parent="CanvasLayer/4" unique_id=185185512]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = 80.0
+offset_bottom = 128.0
+text = "Not
+played"
+horizontal_alignment = 1
+
+[node name="StrokesText" type="Label" parent="CanvasLayer/4" unique_id=1731506455]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 80.0
+offset_bottom = 64.0
+text = "Strokes:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button4" type="Button" parent="CanvasLayer/4" unique_id=386695676]
+layout_mode = 0
+offset_left = 16.0
 offset_top = 128.0
-offset_right = 768.0
+offset_right = 80.0
 offset_bottom = 192.0
 text = "4"
 
@@ -46,9 +151,9 @@ transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 [node name="CollisionShape3D" parent="Golfball" index="1" unique_id=866646258]
 transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
 
-[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_level_selected" binds= [1]]
-[connection signal="pressed" from="CanvasLayer/Button2" to="." method="_on_level_selected" binds= [2]]
-[connection signal="pressed" from="CanvasLayer/Button3" to="." method="_on_level_selected" binds= [3]]
-[connection signal="pressed" from="CanvasLayer/Button4" to="." method="_on_level_selected" binds= [4]]
+[connection signal="pressed" from="CanvasLayer/1/Button1" to="." method="_on_level_selected" binds= [1]]
+[connection signal="pressed" from="CanvasLayer/2/Button2" to="." method="_on_level_selected" binds= [2]]
+[connection signal="pressed" from="CanvasLayer/3/Button3" to="." method="_on_level_selected" binds= [3]]
+[connection signal="pressed" from="CanvasLayer/4/Button4" to="." method="_on_level_selected" binds= [4]]
 
 [editable path="Golfball"]
