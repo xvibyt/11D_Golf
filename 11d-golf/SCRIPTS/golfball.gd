@@ -3,6 +3,8 @@ extends RigidBody3D
 
 signal AddStroke
 
+var SoundPlayer := AudioStreamPlayer.new()
+
 @export var MinigameScene: PackedScene
 
 @export var Cam: Camera3D
@@ -31,6 +33,9 @@ func _minigame_finished(power):
 	Minigame.queue_free()
 	prints("Your power:", power)
 	charged_power = power
+	var audio = load("res://ASSETS/golf_swing.wav")
+	SoundPlayer.stream = audio
+	SoundPlayer.play()
 	linear_velocity = locked_direction * charged_power
 	var ball_is_moving = true
 	while ball_is_moving:
@@ -41,6 +46,7 @@ func _minigame_finished(power):
 
 func _ready() -> void:
 	continuous_cd = true
+	add_child(SoundPlayer)
 
 func _physics_process(_delta: float) -> void:
 	Cam.position = position + Vector3(0, 25, 0)

@@ -83,13 +83,14 @@ sources/1 = SubResource("TileSetAtlasSource_6hdst")
 default_font = ExtResource("6_fdsm6")
 default_font_size = 128
 
-[node name="Minigame" type="Node2D" unique_id=1367142823 node_paths=PackedStringArray("ObstaclePreset", "ObstacleGoal", "Ball", "BallImage", "PowerDisplay")]
+[node name="Minigame" type="Node2D" unique_id=1367142823 node_paths=PackedStringArray("ObstaclePreset", "ObstacleGoal", "Ball", "BallImage", "PowerDisplay", "Instruction")]
 script = ExtResource("1_3gt37")
 ObstaclePreset = NodePath("GameArea/Obstacle")
 ObstacleGoal = NodePath("GameArea/Goal")
 Ball = NodePath("GameArea/Ball")
 BallImage = NodePath("GameArea/Ball/AnimatedSprite2D")
 PowerDisplay = NodePath("PowerDisplay")
+Instruction = NodePath("Instruction")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=300606774]
 offset = Vector2(600, 400)

@@ -8,8 +8,10 @@ signal MinigameFinished(int)
 @export var Ball: Area2D
 @export var BallImage: AnimatedSprite2D
 @export var PowerDisplay: Label
+@export var Instruction: TextureRect
 
 var power: float = 0.0
+var powerfulness: float = 0.0
 var minigame_running = true
 
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _ready() -> void:
 
 func _obstacle_hit(_hit_obstacle):
 	minigame_running = false
+	Instruction.texture = load("res://ASSETS/press_e.png")
 	BallImage.stop()
 	for tween in get_tree().get_processed_tweens():
 		tween.kill()
@@ -47,11 +50,11 @@ var in_Air
 func _physics_process(delta: float) -> void:
 	if minigame_running:
 		print(power)
-		if power >= 11:
-			print("CRANKED!")
-			return
-		power += delta * 1
-		PowerDisplay.text = "%.1f" % power
+		if powerfulness >= 11.0:
+			_obstacle_hit(null)
+		power += delta * 5
+		powerfulness += delta
+		PowerDisplay.text = "%.1f" % powerfulness
 	if Input.is_action_pressed("space"):
 		if in_Air or ongoing_delay:
 			return

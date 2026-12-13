@@ -3,12 +3,23 @@
 [ext_resource type="Script" uid="uid://b73dvf0j5ajtv" path="res://SCRIPTS/level.gd" id="1_0p18m"]
 [ext_resource type="Texture2D" uid="uid://dvdxxb1tkl47b" path="res://ASSETS/grass.png" id="2_287cq"]
 [ext_resource type="PackedScene" uid="uid://bao83070r4mc6" path="res://ASSETS/golfball.tscn" id="2_ya7vt"]
-[ext_resource type="Material" uid="uid://ugpegth6ci4f" path="res://ASSETS/grass.tres" id="3_55731"]
 [ext_resource type="PackedScene" uid="uid://nfixeb3nllr2" path="res://ASSETS/hole.tscn" id="3_mc85u"]
 [ext_resource type="Material" uid="uid://qihmus43h7ny" path="res://ASSETS/brick.tres" id="3_sjmbi"]
 [ext_resource type="PackedScene" uid="uid://cmpclotidxtar" path="res://WORLDS/minigame.tscn" id="6_fhdbp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjj5i"]
+albedo_texture = ExtResource("2_287cq")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhdbp"]
+albedo_texture = ExtResource("2_287cq")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_287cq"]
+albedo_texture = ExtResource("2_287cq")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgd0y"]
 albedo_texture = ExtResource("2_287cq")
 uv1_triplanar = true
 
@@ -34,33 +45,33 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -97)
 use_collision = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=767395746]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -2.25)
-size = Vector3(6, 2, 195.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -80)
+size = Vector3(6, 2, 40)
 material = SubResource("StandardMaterial3D_vjj5i")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=259985585]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, -1, 97.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, -1, -57.75)
 size = Vector3(1.5, 2, 4.5)
-material = ExtResource("3_55731")
+material = SubResource("StandardMaterial3D_fhdbp")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1210527239]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, -1, 97.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, -1, -57.75)
 size = Vector3(1.5, 2, 4.5)
-material = ExtResource("3_55731")
+material = SubResource("StandardMaterial3D_287cq")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1196312018]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 99.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -56.25)
 size = Vector3(3, 2, 1.5)
-material = ExtResource("3_55731")
+material = SubResource("StandardMaterial3D_hgd0y")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=928068982]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 0)
-size = Vector3(2, 7, 200)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -77.75)
+size = Vector3(2, 7, 44.5)
 material = ExtResource("3_sjmbi")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D" unique_id=276223286]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 0)
-size = Vector3(2, 7, 200)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -77.75)
+size = Vector3(2, 7, 44.5)
 material = ExtResource("3_sjmbi")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D" unique_id=747505609]
@@ -69,7 +80,7 @@ size = Vector3(10, 7, 2)
 material = ExtResource("3_sjmbi")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D" unique_id=2038450150]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 101)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -54.5)
 size = Vector3(10, 7, 2)
 material = ExtResource("3_sjmbi")
 
@@ -91,7 +102,7 @@ size = Vector3(0.15, 100, 100)
 material = SubResource("StandardMaterial3D_g2k8q")
 
 [node name="Hole" parent="." unique_id=1505786485 instance=ExtResource("3_mc85u")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 97)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -58.5)
 
 [node name="Golfball" parent="." unique_id=188897662 node_paths=PackedStringArray("Cam", "Gap") instance=ExtResource("2_ya7vt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -97)
@@ -103,5 +114,5 @@ Gap = NodePath("../Camera3D/1D/Gap")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 97)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Goal" unique_id=454076685]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -188.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -155.5)
 shape = SubResource("BoxShape3D_2vfll")

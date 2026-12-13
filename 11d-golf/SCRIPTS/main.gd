@@ -1,6 +1,8 @@
 extends Node3D
 
 
+var AudioPlayer := AudioStreamPlayer.new()
+
 @export var Worlds: Array[PackedScene]
 @export var Cam: Camera3D
 
@@ -10,12 +12,16 @@ var current_world
 var all_level_stats: Dictionary
 
 func _ready() -> void:
+	add_child(AudioPlayer)
 	_load_menu(0, 0)
 
 func _process(_delta: float) -> void:
 	pass
 
 func _load_level(level):
+	var introsound = load("res://ASSETS/intro.mp3")
+	AudioPlayer.stream = introsound
+	AudioPlayer.play()
 	$WorldEnvironment.environment = load("res://ASSETS/def_environment.tres")
 	current_world.queue_free()
 	current_world = Worlds[level].instantiate()
@@ -23,6 +29,9 @@ func _load_level(level):
 	current_world.LevelFinished.connect(_load_menu)
 
 func _load_menu(finished_level, strokes):
+	var introsound = load("res://ASSETS/intro.mp3")
+	AudioPlayer.stream = introsound
+	AudioPlayer.play()
 	prints("Finished Level:", finished_level)
 	prints("Strokes needed:", strokes)
 	if current_world:
