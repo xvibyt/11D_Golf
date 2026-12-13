@@ -108,12 +108,6 @@ material = SubResource("StandardMaterial3D_g2k8q")
 [node name="Hole" parent="." unique_id=1505786485 instance=ExtResource("3_mc85u")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -58.5)
 
-[node name="Golfball" parent="." unique_id=188897662 node_paths=PackedStringArray("Cam", "Gap") instance=ExtResource("2_ya7vt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 7, -97)
-MinigameScene = ExtResource("6_fhdbp")
-Cam = NodePath("../Camera3D")
-Gap = NodePath("../Camera3D/1D/Gap")
-
 [node name="Goal" type="Area3D" parent="." unique_id=730587565]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 97)
 
@@ -126,3 +120,9 @@ shape = SubResource("BoxShape3D_2vfll")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=553777972]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 8.5, -77.813965)
 shape = SubResource("BoxShape3D_nmc1x")
+
+[node name="Golfball" parent="." unique_id=188897662 node_paths=PackedStringArray("Cam", "Gap") instance=ExtResource("2_ya7vt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -97)
+MinigameScene = ExtResource("6_fhdbp")
+Cam = NodePath("../Camera3D")
+Gap = NodePath("../Camera3D/1D/Gap")
