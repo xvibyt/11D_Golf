@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://nfixeb3nllr2"]
 
-[ext_resource type="Material" uid="uid://ugpegth6ci4f" path="res://ASSETS/grass.tres" id="1_qdmtj"]
+[ext_resource type="Texture2D" uid="uid://dvdxxb1tkl47b" path="res://ASSETS/grass.png" id="1_qdmtj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3bli"]
+albedo_texture = ExtResource("1_qdmtj")
+uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nmc1x"]
 
@@ -15,7 +19,7 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Hole" unique_id=1521352440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 size = Vector3(3, 3, 3)
-material = ExtResource("1_qdmtj")
+material = SubResource("StandardMaterial3D_s3bli")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Hole" unique_id=323443586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)

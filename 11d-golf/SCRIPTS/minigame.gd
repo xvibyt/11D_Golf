@@ -7,6 +7,7 @@ signal MinigameFinished(int)
 @export var ObstacleGoal: Node2D
 @export var Ball: Area2D
 @export var BallImage: AnimatedSprite2D
+@export var PowerDisplay: Label
 
 var power: float = 0.0
 var minigame_running = true
@@ -23,7 +24,7 @@ func _ready() -> void:
 		tween.tween_property(Obstacle, "position", ObstacleGoal.position, 3.0)
 		tween.tween_callback(Obstacle.queue_free)
 		
-		var r = randf_range(0.8,2)
+		var r = randf_range(0.6,2)
 		await get_tree().create_timer(r).timeout
 
 func _obstacle_hit(_hit_obstacle):
@@ -38,13 +39,19 @@ func _input(event: InputEvent) -> void:
 
 func wait_until_false(time):
 	ongoing_delay = true
-	print("delay:", ongoing_delay)
 	await get_tree().create_timer(time).timeout
 	ongoing_delay = false
 
 var ongoing_delay = false
 var in_Air
 func _physics_process(delta: float) -> void:
+	if minigame_running:
+		print(power)
+		if power >= 11:
+			print("CRANKED!")
+			return
+		power += delta * 1
+		PowerDisplay.text = "%.1f" % power
 	if Input.is_action_pressed("space"):
 		if in_Air or ongoing_delay:
 			return
@@ -61,5 +68,4 @@ func _physics_process(delta: float) -> void:
 		tween2.tween_property(BallImage, "scale", Vector2(4,4), 0.1)
 		tween2.tween_property(BallImage, "scale", Vector2(5,5), 0.1)
 		await tween2.finished
-	if minigame_running:
-		power += delta * 3
+		

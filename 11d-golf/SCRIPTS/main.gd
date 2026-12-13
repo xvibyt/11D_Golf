@@ -3,11 +3,11 @@ extends Node3D
 
 @export var Worlds: Array[PackedScene]
 @export var Cam: Camera3D
-@export var Ball: RigidBody3D
 
 signal UpdateMenuStats(int)
 
 var current_world
+var all_level_stats: Dictionary
 
 func _ready() -> void:
 	_load_menu(0, 0)
@@ -32,4 +32,5 @@ func _load_menu(finished_level, strokes):
 	add_child(current_world)
 	current_world.SelectLevel.connect(_load_level)
 	if finished_level > 0:
-		UpdateMenuStats.emit(finished_level, strokes)
+		all_level_stats.get_or_add(finished_level, strokes)
+		UpdateMenuStats.emit(all_level_stats)

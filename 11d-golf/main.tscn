@@ -4,10 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://d0fue2bum0dmu" path="res://WORLDS/menu.tscn" id="2_1bvp3"]
 [ext_resource type="Environment" uid="uid://bi141e2u1tkxf" path="res://ASSETS/def_environment.tres" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://b2krvmeb51cyb" path="res://WORLDS/level_1.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dlikowdfj0ljc" path="res://WORLDS/level_2.tscn" id="4_lquwl"]
 
 [node name="Main" type="Node3D" unique_id=450669839 node_paths=PackedStringArray("Cam")]
 script = ExtResource("1_0xm2m")
-Worlds = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl")])
+Worlds = Array[PackedScene]([ExtResource("2_1bvp3"), ExtResource("3_lquwl"), ExtResource("4_lquwl")])
 Cam = NodePath("Camera3D")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=814723754]
