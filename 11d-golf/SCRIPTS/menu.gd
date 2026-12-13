@@ -14,6 +14,7 @@ func _ready() -> void:
 	env.environment = load("res://ASSETS/menu_environment.tres")
 
 func _update_menu_stats(all_level_stats: Dictionary):
+	print("PLEASE", all_level_stats)
 	for level in all_level_stats:
 		var StrokesDisplay: Label = Levels.get_node(str(level)).get_node("StrokesAmount")
 		StrokesDisplay.text = str(all_level_stats[level])
