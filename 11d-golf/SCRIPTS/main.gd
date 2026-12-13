@@ -38,8 +38,9 @@ func _load_menu(finished_level, strokes):
 		Cam.make_current() # also works without, just in case
 		current_world.queue_free()
 	current_world = preload("res://WORLDS/menu.tscn").instantiate()
-	add_child(current_world)
+	add_child.call_deferred(current_world)
 	current_world.SelectLevel.connect(_load_level)
+	prints("CRAZY", finished_level, current_world)
 	if finished_level > 0:
 		all_level_stats.get_or_add(finished_level, strokes)
 		UpdateMenuStats.emit(all_level_stats)

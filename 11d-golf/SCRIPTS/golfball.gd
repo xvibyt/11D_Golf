@@ -10,6 +10,8 @@ var SoundPlayer := AudioStreamPlayer.new()
 @export var Cam: Camera3D
 @export var Gap: CSGBox3D
 
+
+
 var Minigame
 var direction
 var locked_direction
@@ -47,6 +49,7 @@ func _minigame_finished(power):
 func _ready() -> void:
 	continuous_cd = true
 	add_child(SoundPlayer)
+	
 
 func _physics_process(_delta: float) -> void:
 	Cam.position = position + Vector3(0, 25, 0)
@@ -59,8 +62,8 @@ func _physics_process(_delta: float) -> void:
 	
 	var ray_point = Plane(Vector3.UP, 0.0).intersects_ray(ray_origin, ray_direction)
 	
-	#if ray_point: # unnecessary I believe
-	direction = position.direction_to(ray_point)
-	Gap.look_at(Vector3(direction.x, Gap.position.y, direction.z) * 1000)
+	if ray_point: # unnecessary I believe
+		direction = position.direction_to(ray_point)
+		Gap.look_at(Vector3(direction.x, Gap.position.y, direction.z) * 1000)
 	
 	
