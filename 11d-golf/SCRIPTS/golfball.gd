@@ -28,7 +28,6 @@ func _input(input: InputEvent) -> void:
 		Cam.clear_current(false)
 		var Cam2D: Camera2D = Minigame.get_node("Camera2D")
 		Cam2D.make_current()
-		print("PLEASE ONCE")
 		Minigame.MinigameFinished.connect(_minigame_finished)
 
 func _minigame_finished(power):

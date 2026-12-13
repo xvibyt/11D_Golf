@@ -24,7 +24,7 @@ func _return(body):
 	#if not body == self:
 		#return
 	print("return")
-	#LevelFinished.emit(0, 0)
+	LevelFinished.emit(0, 0)
 
 func _add_stroke():
 	current_strokes += 1
