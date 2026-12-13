@@ -49,6 +49,7 @@ var ongoing_delay = false
 var in_Air
 func _physics_process(delta: float) -> void:
 	if minigame_running:
+		print(power)
 		if powerfulness >= 11.0:
 			_obstacle_hit(null)
 		power += delta * 5

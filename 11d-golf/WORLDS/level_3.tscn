@@ -20,12 +20,8 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2vfll"]
 size = Vector3(2, 1, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_45xj8"]
-size = Vector3(42.850002, 23, 25.2)
-
-[node name="Level3" type="Node3D" unique_id=715137310 node_paths=PackedStringArray("Area", "Cam", "Ball", "Goal")]
+[node name="Level3" type="Node3D" unique_id=715137310 node_paths=PackedStringArray("Cam", "Ball", "Goal")]
 script = ExtResource("1_45xj8")
-Area = NodePath("Area3D")
 Cam = NodePath("Camera3D")
 Ball = NodePath("Golfball")
 Goal = NodePath("Goal")
@@ -202,9 +198,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.849998, -2, -97.3)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Goal" unique_id=1049024611]
 shape = SubResource("BoxShape3D_2vfll")
-
-[node name="Area3D" type="Area3D" parent="." unique_id=1765882796]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1835239102]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.425001, 8.5, -91.063965)
-shape = SubResource("BoxShape3D_45xj8")

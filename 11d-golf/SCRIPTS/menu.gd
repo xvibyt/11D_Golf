@@ -6,7 +6,6 @@ extends Node3D
 signal SelectLevel(selected_level: int)
 
 func _ready() -> void:
-	print("show yourself!")
 	var MainScene = get_tree().current_scene
 	MainScene.UpdateMenuStats.connect(_update_menu_stats)
 	

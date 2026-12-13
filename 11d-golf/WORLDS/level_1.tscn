@@ -32,12 +32,8 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2vfll"]
 size = Vector3(2, 1, 2)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_nmc1x"]
-size = Vector3(13.5, 23, 54.5)
-
-[node name="Level1" type="Node3D" unique_id=715137310 node_paths=PackedStringArray("Area", "Cam", "Ball", "Goal")]
+[node name="Level1" type="Node3D" unique_id=715137310 node_paths=PackedStringArray("Cam", "Ball", "Goal")]
 script = ExtResource("1_0p18m")
-Area = NodePath("Area3D")
 Cam = NodePath("Camera3D")
 Ball = NodePath("Golfball")
 Goal = NodePath("Goal")
@@ -109,7 +105,7 @@ material = SubResource("StandardMaterial3D_g2k8q")
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -58.5)
 
 [node name="Golfball" parent="." unique_id=188897662 node_paths=PackedStringArray("Cam", "Gap") instance=ExtResource("2_ya7vt")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 7, -97)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -97)
 MinigameScene = ExtResource("6_fhdbp")
 Cam = NodePath("../Camera3D")
 Gap = NodePath("../Camera3D/1D/Gap")
@@ -120,9 +116,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2, 97)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Goal" unique_id=454076685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -155.5)
 shape = SubResource("BoxShape3D_2vfll")
-
-[node name="Area3D" type="Area3D" parent="." unique_id=490150215]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=553777972]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 8.5, -77.813965)
-shape = SubResource("BoxShape3D_nmc1x")
